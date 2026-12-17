@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Find your next skill with thoughtfully made online courses from independent instructors.">
+  <title>Learnly — Make room for what's next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Learnly home"><span class="brand-mark">l</span> learnly<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#explore">Explore</a>
+      <button class="nav-link" data-action="dashboard">My learning</button>
+      <button class="nav-link" data-action="teach">Teach on Learnly</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-shortcut" aria-label="Search courses" data-action="focus-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+      <button class="button button-quiet login-button" data-action="account">Log in</button>
+      <button class="button button-dark signup-button" data-action="account">Get started <span aria-hidden="true">↗</span></button>
+      <button class="avatar-button" data-action="dashboard" aria-label="Open your learning dashboard">S</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="explore">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CURIOSITY GOES A LONG WAY</div>
+        <h1>Make room for<br>what’s <span>next.</span></h1>
+        <p>Good things happen when you keep learning. Find your next skill, your next idea, your next you.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#courses">Explore courses <span aria-hidden="true">↗</span></a>
+          <div class="learner-proof"><div class="proof-avatars"><span>J</span><span>A</span><span>M</span></div><span><strong>12k+</strong> curious learners</span></div>
+        </div>
+        <div class="hero-note"><span class="sparkle">✳</span> Small steps. Big shifts.</div>
+      </div>
+      <div class="hero-art" aria-label="A student learning at their desk">
+        <div class="hero-image"></div>
+        <div class="floating-note note-top"><span class="note-icon">✦</span><span><strong>Keep your momentum</strong><small>One lesson at a time</small></span></div>
+        <div class="floating-note note-bottom"><span class="progress-ring">3</span><span><strong>You’re on a roll</strong><small>3 days of learning</small></span></div>
+        <span class="art-sun"></span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Platform highlights">
+      <span>LEARN AT YOUR OWN PACE</span><i></i><span>TAUGHT BY PEOPLE WHO DO</span><i></i><span>SKILLS FOR REAL LIFE</span><i></i><span>YOUR NEXT CHAPTER STARTS HERE</span>
+    </section>
+
+    <section class="content-section" id="courses">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</div><h2>Find your next <span>thing.</span></h2></div>
+        <button class="text-link" data-action="show-all">Browse all courses <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="course-toolbar">
+        <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="course-search" type="search" placeholder="What do you want to learn?" aria-label="Search courses"></div>
+        <div class="filter-group" role="group" aria-label="Filter by category">
+          <button class="filter-chip selected" data-category="All">All courses</button>
+          <button class="filter-chip" data-category="Design">Design</button>
+          <button class="filter-chip" data-category="Development">Development</button>
+          <button class="filter-chip" data-category="Business">Business</button>
+          <button class="filter-chip" data-category="Lifestyle">Lifestyle</button>
+        </div>
+        <label class="sort-select">Level
+          <select id="filter-level" aria-label="Filter by level">
+            <option value="All">Any level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option>
+          </select>
+        </label>
+        <label class="sort-select">Price
+          <select id="filter-price" aria-label="Filter by price">
+            <option value="All">Any price</option><option value="Free">Free</option><option value="Paid">Paid</option>
+          </select>
+        </label>
+        <label class="sort-select">Sort by
+          <select id="sort-courses" aria-label="Sort courses">
+            <option value="popular">Most popular</option><option value="rating">Top rated</option><option value="newest">Newest</option><option value="price">Price: low to high</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="course-grid" id="course-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>✳</span><h3>No courses found just yet.</h3><p>Try a different search or category.</p><button class="button button-dark" data-action="clear-filters">Clear filters</button></div>
+      <div class="load-more-wrap"><button class="button button-outline" data-action="show-all">Explore all courses <span aria-hidden="true">↓</span></button></div>
+    </section>
+
+    <section class="teacher-banner">
+      <div class="teacher-asterisk">✳</div>
+      <div><div class="eyebrow">KNOW SOMETHING GOOD?</div><h2>Your experience<br>could be someone’s <em>start.</em></h2><p>Turn what you know into a course that changes what someone can do.</p></div>
+      <button class="button button-lime" data-action="teach">Become an instructor <span aria-hidden="true">↗</span></button>
+      <span class="banner-orbit"></span>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">l</span> learnly<span class="brand-dot">.</span></a><span>Made for the curious. © 2025 Learnly</span><div><a href="#courses">Explore</a><button data-action="teach">Teach with us</button><a href="mailto:hello@learnly.example">Contact</a></div></footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-action="close-modal" aria-label="Close dialog">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+</body>
+</html>
